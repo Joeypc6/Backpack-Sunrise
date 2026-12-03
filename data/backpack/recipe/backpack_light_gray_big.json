@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "backpack_big",
+  "pattern": [
+    "LLL",
+    "LDL",
+    "LLL"
+  ],
+  "key": {
+    "L": "backpack:tanned_leather",
+    "D": "minecraft:light_gray_dye"
+  },
+  "result": {
+    "id": "backpack:backpack_light_gray_big"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "backpack:bound_leather",
+  "result": {
+    "id": "backpack:tanned_leather"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "open_backpack": {
+    "category": "player",
+    "subtitle": "subtitles.backpack.open_backpack",
+    "sounds": [
+      "backpack:openbag"
+    ]
+  }
+}

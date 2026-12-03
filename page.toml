@@ -1,0 +1,44 @@
+categories = ["storage", "equipment", "utility"]
+summary = "Backpacks in three sizes and sixteen colours, workbench and ender backpacks, a worn backpack with auto-pickup."
+description = """
+Backpacks that carry a chest's worth of items (and more) wherever you go.
+
+A 1:1 port of [Backpack](https://github.com/GTNewHorizons/Minecraft-Backpack-Mod) by Eydamos, in the fork GT: New Horizons maintains, to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite of the GTNH 2.6.18 source; the textures, sound and language files are the original mod's. Licensed LGPL-3.0; see `LICENSE` and `NOTICE`.
+
+What it does:
+
+- Backpacks in three sizes (36, 63 and 90 slots, as GT: New Horizons sets them) and sixteen colours. Upgrade one with Tanned Leather, or recolour it with a dye: it keeps everything it holds.
+- Sneak and right-click to give a backpack its own name.
+- The Workbench Backpack crafts straight from its own 9 or 18 slots: put a pattern in its grid, take the result. Craft it with a Book and Quill to make it intelligent: it keeps nine recipes.
+- The Ender Backpack opens your ender chest (in GT: New Horizons it has no recipe, as here).
+- Wear a backpack: sneak and press the Open Backpack key for the backpack slot; the key opens the worn backpack, and the inventory gets tabs for it. The worn backpack shows on your back, in its colour and size.
+- Auto-pickup: mark up to nine items in the backpack slot window, and those go into the worn backpack when you pick them up.
+- Bound Leather (leather and string), smelted into Tanned Leather, for the big backpacks.
+- Contents live in the world's save, under each backpack's own ID; the server checks every click.
+- Optional: with the `guideme` library, W over any backpack opens its guide page.
+
+Differences from the original:
+
+- The configuration file and its screen aren't ported: the GT: New Horizons values are used.
+- NEI's recipe transfer into the workbench backpack isn't ported.
+"""
+
+[[screenshots]]
+path = "page/backpack.png"
+caption = "A Backpack: 36 slots, laid out as the original's window."
+
+[[screenshots]]
+path = "page/big_backpack.png"
+caption = "A Big Backpack: 90 slots."
+
+[[screenshots]]
+path = "page/workbench.png"
+caption = "The Workbench Backpack crafts sticks from the planks it holds."
+
+[[screenshots]]
+path = "page/worn.png"
+caption = "A worn Big Red Backpack."
+
+[[screenshots]]
+path = "page/tabs.png"
+caption = "The inventory's tabs: the inventory and the worn backpack."
