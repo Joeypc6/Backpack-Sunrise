@@ -22,6 +22,10 @@ Backpack has no ticking blocks. A worn, closed bag tests its idle case. The firs
 ## Release gates
 
 - Current Windows game, save/reload and performance evidence are pending.
-- The Linux SDK assembled the native mod for testing. The initial page bundle failed because all five referenced screenshots are missing. Add verified images to the listing and README, then rerun packaging and release validation.
-- The public GitHub repo lookup returned 404 and this checkout has no remote. The coordinator needs to confirm repository and registry eligibility before a release request.
+- On the Linux VM, the SDK passed all-targets checking and 8 unit tests. The native test package built from the profiling candidate has SHA-256 `1bb1cbe1374626dabed6f932bc5d1abeb5c89cc87417e258e248f03c5a12ac09`. The test package requires local native-code trust. The release workflow signs the publication artifacts.
+- The SDK's release workflow caller is staged in this repository. The `check --release v2.6.18` preflight failed on all five missing listing screenshots. Add verified images to the listing and README, then rerun packaging and release validation.
 - LGPL-3.0 license and upstream attribution are in the repository. Known feature gaps include the original configuration screen and NEI workbench recipe transfer.
+
+### Repository and registry
+
+The public GitHub lookup for `Joeypc6/Backpack-Sunrise` returned 404, and the checkout has no remote. The 80 repository registrations in Sunrise's registry had zero entries for that repository on December 3. First release eligibility requires a public repository and merged registration.
