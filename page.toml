@@ -3,13 +3,15 @@ summary = "Backpacks in three sizes and sixteen colours, workbench and ender bac
 description = """
 Backpacks that carry a chest's worth of items (and more) wherever you go.
 
-A 1:1 port of [Backpack](https://github.com/GTNewHorizons/Minecraft-Backpack-Mod) by Eydamos, in the fork GT: New Horizons maintains, to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite of the GTNH 2.6.18 source; the textures, sound and language files are the original mod's. Licensed LGPL-3.0; see `LICENSE` and `NOTICE`.
+An alpha port of Backpack by Eydamos from the GT: New Horizons fork to Sunrise (Minecraft Java 26.3). The Rust port follows GTNH 2.6.18 and uses the original textures, sounds and language files. It is distributed under LGPL-3.0. [Upstream source](https://github.com/GTNewHorizons/Minecraft-Backpack-Mod)
+
+This alpha was tested on Sunrise Dev `dev-2026-12-02-814d486`. The intelligent workbench shortcuts `s` (save recipe) and `c` (clear grid) failed in testing. The scoped Backpack meter averaged 0.0174 ms per client frame and 0.0053 ms per server tick. Whole-engine comparisons were above the 0.1 ms budget on both sides, with deltas of +0.152 to +0.297 ms on the client and +0.414 to +0.508 ms on the server. Those differences could not be isolated to Backpack.
 
 What it does:
 
 - Backpacks in three sizes (36, 63 and 90 slots, as GT: New Horizons sets them) and sixteen colours. Upgrade one with Tanned Leather, or recolour it with a dye: it keeps everything it holds.
 - Sneak and right-click to give a backpack its own name.
-- The Workbench Backpack crafts straight from its own 9 or 18 slots: put a pattern in its grid, take the result. Craft it with a Book and Quill to make it intelligent: it keeps nine recipes.
+- The Workbench Backpack crafts straight from its own 9 or 18 slots. Put a pattern in its grid and take the result.
 - The Ender Backpack opens your ender chest (in GT: New Horizons it has no recipe, as here).
 - Wear a backpack: sneak and press the Open Backpack key for the backpack slot; the key opens the worn backpack, and the inventory gets tabs for it. The worn backpack shows on your back, in its colour and size.
 - Auto-pickup: mark up to nine items in the backpack slot window, and those go into the worn backpack when you pick them up.

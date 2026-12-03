@@ -10,7 +10,9 @@ Horizons maintains (1.7.10, version 2.6.18-GTNH), licensed LGPL-3.0 like the ori
 
 ## In-game screenshots
 
-Captured on the unreleased Backpack 2.6.18 candidate running Sunrise Dev `814d486`.
+Captured on the Backpack 2.6.18 alpha candidate running Sunrise Dev `814d486`.
+
+The intelligent workbench's `s` save and `c` clear shortcuts failed in testing. The whole-engine comparisons exceeded the 0.1 ms targets on both the client and server. See [release notes](RELEASE-NOTES.md) for measurements and [test results](STATUS.md) for the workload.
 
 ![A 36-slot backpack open with diamonds, ingots and supplies along the top row](page/backpack.png)
 ![A Big Purple Backpack open with a 90-slot storage grid](page/big_backpack.png)
@@ -25,8 +27,8 @@ Captured on the unreleased Backpack 2.6.18 candidate running Sunrise Dev `814d48
 - **Upgrade** a Backpack or Middle Backpack by surrounding it with eight Tanned Leather; **recolour** any backpack
   by crafting it with a dye (Leather or Tanned Leather takes the colour off). Both keep what it holds.
 - **Workbench Backpack** (9 or 18 slots): put a pattern in its 3x3 grid (clicks copy, the cursor keeps its item),
-  then take the result: the ingredients come from the backpack's own slots. Craft it with a Book and Quill to make
-  it intelligent: it keeps nine recipes (`s` to save, click a slot to load, `c` to clear).
+  then take the result. The ingredients come from the backpack's own slots. Craft it with a Book and Quill to make
+  it intelligent. The recipe tools still have the shortcut failures described above.
 - **Ender Backpack** opens your ender chest. As in GT: New Horizons it has no recipe.
 - **Worn backpack**: sneak and press *Open Backpack* (unbound by default, category *Backpacks*) for the backpack
   slot; the key alone opens the worn backpack, and the inventory gets a tab for it. The worn backpack shows on your

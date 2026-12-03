@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Backpack for Sunrise. See real in-game screenshots and known issues for the 2.6.18 alpha.">
+<title>Backpack for Sunrise</title>
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    background: #1b2020;
+    color: #f5eee2;
+    font: 1rem/1.6 system-ui, sans-serif;
+  }
+  body { margin: 0; }
+  main, footer { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+  header { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+  h1, h2 { line-height: 1.12; margin-block: 0 .6rem; }
+  h1 { font: 700 clamp(2.75rem, 9vw, 6rem)/.94 Georgia, serif; }
+  h2 { font: 700 clamp(1.6rem, 4vw, 2.45rem)/1.12 Georgia, serif; }
+  p { margin-block: .65rem; max-width: 66ch; }
+  a { color: #ffd19b; }
+  a:focus-visible { outline: 2px solid #ffd19b; outline-offset: 4px; }
+  .heading { display: flex; align-items: center; gap: 1rem; }
+  .icon { width: 3.25rem; height: 3.25rem; image-rendering: pixelated; }
+  .compatibility { color: #ffd19b; font-weight: 650; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #57574b; box-sizing: border-box; }
+  figcaption { padding: .55rem 0 .35rem; color: #d5cabc; }
+  section { margin-block: clamp(2rem, 6vw, 4rem); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.15rem; }
+  .issues { border-block: 1px solid #57574b; padding-block: 1.4rem; }
+  footer { padding-block: 0 2rem; color: #d5cabc; }
+  @media (max-width: 42rem) { .gallery { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <div class="heading">
+      <img class="icon" src="images/icon.png" alt="" width="64" height="64">
+      <h1>Backpack</h1>
+    </div>
+    <p class="compatibility">2.6.18 alpha for Sunrise Dev <code>814d486</code></p>
+    <p>Carry up to 90 slots, craft from a Workbench Backpack’s own supplies, or wear a pack and filter what it picks up.</p>
+    <p><a href="https://github.com/Joeypc6/Backpack-Sunrise/releases/tag/alpha-2.6.18">Download the alpha on GitHub</a></p>
+  </header>
+
+  <figure>
+    <img src="images/backpack.png" width="1400" height="788" alt="An open 36-slot Backpack with diamonds, ingots and supplies in the top row">
+    <figcaption>The standard 36-slot Backpack.</figcaption>
+  </figure>
+
+  <section class="issues" aria-labelledby="known-issues">
+    <h2 id="known-issues">Known issues</h2>
+    <p>The intelligent Workbench Backpack’s <kbd>s</kbd> shortcut failed to save a recipe and <kbd>c</kbd> failed to clear the grid. The original configuration screen and recipe-viewer transfer are still missing.</p>
+    <p>Whole-engine comparisons exceeded the 0.1 ms targets. They measured an additional 0.152–0.297 ms on the client and 0.414–0.508 ms per server tick. The extra time could not be isolated to Backpack.</p>
+    <p><a href="https://github.com/Joeypc6/Backpack-Sunrise/blob/main/RELEASE-NOTES.md">Read the alpha release notes</a></p>
+  </section>
+
+  <section aria-labelledby="screenshots">
+    <h2 id="screenshots">In-game gallery</h2>
+    <div class="gallery">
+      <figure>
+        <img src="images/big_backpack.png" width="1400" height="788" loading="lazy" alt="An open Big Purple Backpack with six rows of fifteen storage slots">
+        <figcaption>A Big Purple Backpack with 90 slots.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/workbench.png" width="1400" height="788" loading="lazy" alt="A Workbench Backpack showing four sticks crafted from oak planks stored in the bag">
+        <figcaption>Crafting sticks from the bag’s own planks.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/worn.png" width="1400" height="788" loading="lazy" alt="A player in the Pale Garden wearing a Big Red Backpack">
+        <figcaption>A Big Red Backpack worn in third person.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/tabs.png" width="1400" height="788" loading="lazy" alt="The player inventory with crafting and red backpack tabs at the top">
+        <figcaption>The worn backpack tab in the player inventory.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Ported from Eydamos’s Backpack, as maintained by GT: New Horizons. LGPL-3.0. <a href="https://github.com/Joeypc6/Backpack-Sunrise">Source and attribution</a></p>
+</footer>
+</html>
