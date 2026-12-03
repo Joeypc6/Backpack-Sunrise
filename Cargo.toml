@@ -1,6 +1,6 @@
 [package]
 name = "mod-backpack"
-version = "2.6.18"
+version = "2.6.18-alpha.1"
 edition = "2024"
 
 [dependencies]

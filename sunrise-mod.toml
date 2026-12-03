@@ -1,6 +1,6 @@
 id = "backpack"
 name = "Backpack"
-version = "2.6.18"
+version = "2.6.18-alpha.1"
 description = "Backpacks in three sizes and sixteen colours, workbench backpacks that craft from what they hold, an ender backpack, and a worn backpack slot with auto-pickup. A 1:1 port of GT: New Horizons' Backpack mod (Eydamos, LGPL-3.0) to Sunrise."
 authors = ["Sunrise port: Joeypc6", "Eydamos", "GTNewHorizons"]
 api = "0.2"
