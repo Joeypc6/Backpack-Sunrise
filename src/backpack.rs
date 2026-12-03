@@ -897,11 +897,7 @@ pub fn pickup(host: &mut dyn ServerHost, uuid: u128, item: ItemEntityRef) {
         store::set_contents(&*host, &u, &slots);
     }
     let taken = ground.count() - rest;
-    let r = host.transaction(|host, tx| place.extract(host, tx, &ItemResource::of(&ground), taken).map_err(|_| ()));
-    if std::env::var_os("BACKPACK_DEBUG").is_some() {
-        let after = store::contents(&*host, &u).iter().flatten().filter(|s| s.item() == ground.item()).map(|s| s.count()).sum::<u32>();
-        eprintln!("[Backpack] pickup {taken} into {u} (world {:?}): extract {r:?}, now {after} there", host.world_dir());
-    }
+    let _ = host.transaction(|host, tx| place.extract(host, tx, &ItemResource::of(&ground), taken).map_err(|_| ()));
 }
 
 /// ContainerAdvanced.mergeItemStack over plain slots: stacking first, then the first empty slot.
