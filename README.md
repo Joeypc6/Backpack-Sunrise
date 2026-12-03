@@ -1,10 +1,22 @@
 # Backpack for Sunrise
 
+![Backpack mod icon](icon.png)
+
 Backpacks for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3): three sizes, sixteen colours, workbench
 backpacks that craft from what they hold, an ender backpack, and a worn backpack with auto-pickup.
 
 A port of [Backpack](https://github.com/GTNewHorizons/Minecraft-Backpack-Mod) by Eydamos, in the fork GT: New
 Horizons maintains (1.7.10, version 2.6.18-GTNH), licensed LGPL-3.0 like the original. See `LICENSE` and `NOTICE`.
+
+## In-game screenshots
+
+Captured on the unreleased Backpack 2.6.18 candidate running Sunrise Dev `814d486`.
+
+![A 36-slot backpack open with diamonds, ingots and supplies along the top row](page/backpack.png)
+![A Big Purple Backpack open with a 90-slot storage grid](page/big_backpack.png)
+![A Workbench Backpack crafting four sticks from its stored oak planks](page/workbench.png)
+![The player inventory with a tab for the worn red backpack](page/tabs.png)
+![A player wearing a Big Red Backpack in the Pale Garden](page/worn.png)
 
 ## How it plays
 
