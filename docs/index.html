@@ -9,10 +9,11 @@
 <style>.hero{background-image:url("images/worn.png")}</style>
 </head><body>
 <nav><div class="wrap"><b><img src="images/icon.png" alt="">Backpack</b>
-<a href="#features">Features</a><a href="#gallery">Screenshots</a><a href="#perf">Performance</a><a href="#about">About</a><a href="https://github.com/Joeypc6/Backpack-Sunrise">GitHub</a>
+<a href="#features">Features</a><a href="#gallery">Screenshots</a><a href="#perf">Performance</a><a href="#known-issues">Known issues</a><a href="#about">About</a><a href="https://github.com/Joeypc6/Backpack-Sunrise">GitHub</a>
 </div></nav>
 <header class="hero band"><div class="wrap">
 <span class="tag">2.6.18-alpha.1 for Sunrise Dev <code>814d486</code></span><h1>Backpack</h1><p class="lede">Carry up to 90 slots, craft from a Workbench Backpack’s own supplies, or wear a pack and filter what it picks up.</p>
+<p class="lede">Parity: 27% of the Java mod (audited 2026-12-05) · <a href="https://github.com/Joeypc6/Backpack-Sunrise/blob/main/PARITY.md">Full audit</a></p>
 <div class="cta"><a class="btn main" href="https://github.com/Joeypc6/Backpack-Sunrise/releases/tag/v2.6.18-alpha.1">Download the alpha on GitHub</a><a class="btn ghost" href="https://github.com/Joeypc6/Backpack-Sunrise">Source on GitHub</a><a class="btn ghost" href="https://playsunrise.net">Get Sunrise</a></div>
 </div></header>
 <section class="band" id="features"><div class="wrap"><h2>What it adds</h2><div class="feat"><div class="card"><h3>Portable storage</h3><p>Carry up to 90 slots.</p></div><div class="card"><h3>Workbench Backpack</h3><p>Craft with supplies carried in the bag.</p></div><div class="card"><h3>Worn storage</h3><p>Filter items as you pick them up.</p></div></div></div></section>
@@ -42,13 +43,47 @@
   </div></section>
 <section class="band" id="release-compatibility"><div class="wrap prose"><h2>Release compatibility</h2><p class="note">2.6.18-alpha.1 for Sunrise Dev <code>814d486</code></p></div></section>
 <section class="band" id="perf"><div class="wrap prose"><h2>Performance</h2>
-<p class="note">Dev 814d486, matched idle whole-engine measurements. The differences were not isolated to Backpack. White line: the 0.1 ms added-time budget. </p>
-<div class="meter"><div class="row"><span>Client CPU, per frame</span><span>+0.152 ms</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:33.995%"></div><div class="budget" style="left:22.365%"></div></div></div><div class="meter"><div class="row"><span>Server, per tick</span><span>+0.414 ms</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:92.593%"></div><div class="budget" style="left:22.365%"></div></div></div><p>Whole-engine comparisons exceeded the 0.1 ms targets. They measured an additional 0.152–0.297 ms on the client and 0.414–0.508 ms per server tick. The extra time could not be isolated to Backpack.</p></div></section>
+<p class="note">Measured 2026-12-03 on Sunrise Dev 814d486, Windows, Core i9-10850K, GeForce RTX 5070 Ti, 31.8 GiB RAM, single player, render distance 8. Whole-game time with Backpack compared with without it, idle with a worn backpack. White line: the 0.1 ms added-time budget.</p>
+<div class="meter"><div class="row"><span>Client CPU, per frame</span><span>+0.152 ms</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:33.995%"></div><div class="budget" style="left:22.365%"></div></div></div><div class="meter"><div class="row"><span>Server, per tick</span><span>+0.414 ms</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:92.593%"></div><div class="budget" style="left:22.365%"></div></div></div><p>Across idle, inventory and item pickup the whole-game difference was +0.152 to +0.297 ms per client frame and +0.414 to +0.508 ms per server tick, above the 0.1 ms budget. The extra time could not be isolated to Backpack.</p>
+<p>Backpack's own timed code averaged 0.0174 ms per client frame and 0.0053 ms per server tick, with a largest single sample of 0.30 ms.</p>
+<p>Multiplayer and heavily modded worlds: not measured.</p></div></section>
+<section class="band" id="known-issues"><div class="wrap prose"><h2>Known issues</h2>
+<p>Every difference and missing feature found in the audit. 32 further features are <a href="https://github.com/Joeypc6/Backpack-Sunrise/blob/main/PARITY.md">untested</a>.</p>
+<h3>Items (grouped by family)</h3><ul>
+<li>Differs: Ender Backpack: opens the plain ender chest window (no backpack window or tabs), and that window lets you put backpacks into the ender chest.</li>
+</ul>
+<h3>Screens</h3><ul>
+<li>Differs: c and s keyboard shortcuts: both fail in the released alpha: s does not save a recipe and c does not clear the grid.</li>
+<li>Differs: Rename window: the OK button is not greyed out while the name is empty (pressing it does nothing).</li>
+<li>Missing: Mouse stays in place when switching tabs.</li>
+</ul>
+<h3>Behaviour</h3><ul>
+<li>Differs: Other mods&#x27; bags refused: refused by item name (anything called backpack, canvas bag, golden bag or mover) instead of the original&#x27;s fixed list.</li>
+<li>Missing: Ore dictionary substitutes (workbench crafting and pickup): only the exact item counts.</li>
+<li>Missing: Crafting statistics and advancements from the workbench backpack.</li>
+<li>Differs: Auto-pickup of marked items into the worn backpack: it ignores the pickup delay, so a marked item you throw out goes straight back in; it also ignores an item reserved for another player (found by reading the code).</li>
+<li>Differs: Auto-pickup never puts a backpack into a backpack: if a backpack is marked for pickup, it can end up inside the worn backpack (found by reading the code).</li>
+</ul>
+<h3>Recipes</h3><ul>
+<li>Differs: Dyeing an undyed Middle Backpack: uses the recolour recipe, which keeps the contents; the original&#x27;s shaped recipe gives a new, empty one.</li>
+<li>Differs: Upgrading a Workbench Backpack: not possible; in the original it produces a broken item.</li>
+<li>Missing: Ender Backpack recipe: the original (also with GT: New Horizons&#x27; mod config) can craft it; the port has no recipe.</li>
+</ul>
+<h3>Configuration</h3><ul>
+<li>Missing: there is no config file or configuration screen. Fixed settings: 36, 63 and 90 slots (GT: New Horizons' values; the mod's own defaults are 27, 36 and 54); <code>enderRecipe</code> (ender chest or eye of ender); <code>maxBackpackAmount</code> (no limit); <code>renderBackpackModel</code> (the model is always drawn); <code>openOnlyWornBackpacks</code> (always off); <code>airshipModCompatibility</code> (always off); <code>disableBackpacks</code> (always off); <code>disableBigBackpacks</code> (always off); <code>disableEnderBackpack</code> (no option); <code>disableWorkbenchBackpack</code> (always off); <code>bigByUpgradeOnly</code> (always off); <code>disallowItems</code> (no option); <code>forbiddenDimensions</code> (backpacks work everywhere); <code>playSound</code> (always on); <code>allowSoulbound</code> (no option).</li>
+</ul>
+<h3>Commands, world generation and integrations</h3><ul>
+<li>Missing: NEI recipe transfer into the workbench grid (no JEI transfer either).</li>
+<li>Missing: EnderIO Soulbound on backpacks.</li>
+<li>Missing: Sharing the tab row with Tinkers&#x27; Construct.</li>
+<li>Missing: Open from the inventory with the NoHotbarNeeded mod.</li>
+<li>Missing: Version update check.</li>
+</ul>
+</div></section>
 <section class="band" id="about"><div class="wrap prose"><h2>About</h2>
-    <h3>Known issues</h3>
-    <p>The intelligent Workbench Backpack’s <kbd>s</kbd> shortcut failed to save a recipe and <kbd>c</kbd> failed to clear the grid. The original configuration screen and recipe-viewer transfer are still missing.</p>
-    
-    <p><a href="https://github.com/Joeypc6/Backpack-Sunrise/blob/main/RELEASE-NOTES.md">Read the alpha release notes</a></p>
-  </div></section>
+<p>A Rust port to Sunrise of Backpack by Eydamos, as maintained by GT: New Horizons (2.6.18), using its textures, sound and language files. It adds 54 backpacks and two leathers, three kinds of window, a worn backpack with pickup filters, and their recipes.</p>
+<p>Current release: <code>v2.6.18-alpha.1</code>, an alpha for Sunrise Dev <code>814d486</code> (Minecraft 26.3).</p>
+<p><a href="https://github.com/Joeypc6/Backpack-Sunrise/blob/main/RELEASE-NOTES.md">Read the alpha release notes</a></p>
+</div></section>
 <footer class="band"><div class="wrap"><span><p>Ported from Eydamos’s Backpack, as maintained by GT: New Horizons. LGPL-3.0. <a href="https://github.com/Joeypc6/Backpack-Sunrise">Source and attribution</a></p></span><span><a href="https://github.com/Joeypc6/Backpack-Sunrise">GitHub</a> · built for <a href="https://playsunrise.net">Sunrise</a> · <a href="/">All Sunrise ports</a></span></div></footer>
 </body></html>
